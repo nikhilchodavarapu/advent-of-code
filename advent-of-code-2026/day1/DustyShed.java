@@ -2032,9 +2032,9 @@ public class DustyShed {
     int secondMaxRepeatedId = -1;
     int thirdMaxRepeatedId = -1;
 
-    int maxRepeatedCount = -1;
-    int secondMaxRepeatedCount = -1;
-    int thirdMaxRepeatedCount = -1;
+    int maxRepeatedCount = 100;
+    int secondMaxRepeatedCount = 100;
+    int thirdMaxRepeatedCount = 100;
 
     ArrayList<Integer> alreadyCountedIds = new ArrayList<>();
 
@@ -2051,7 +2051,7 @@ public class DustyShed {
         }
       }
 
-      if (maxRepeatedCount < count) {
+      if (maxRepeatedCount > count) {
         thirdMaxRepeatedCount = secondMaxRepeatedCount;
         thirdMaxRepeatedId = secondMaxRepeatedId;
 
@@ -2060,13 +2060,13 @@ public class DustyShed {
 
         maxRepeatedCount = count;
         maxRepeatedId = ids[i];
-      } else if (secondMaxRepeatedCount < count) {
+      } else if (secondMaxRepeatedCount > count) {
         thirdMaxRepeatedCount = secondMaxRepeatedCount;
         thirdMaxRepeatedId = secondMaxRepeatedId;
 
         secondMaxRepeatedCount = count;
         secondMaxRepeatedId = ids[i];
-      } else if (thirdMaxRepeatedCount < count) {
+      } else if (thirdMaxRepeatedCount > count) {
         thirdMaxRepeatedCount = count;
         thirdMaxRepeatedId = ids[i];
       }
